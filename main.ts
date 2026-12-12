@@ -7,6 +7,8 @@ const LINE = "My vacuum has started giving me performance reviews, and honestly,
 const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const DEST = join(OUT_DIR, "entry.txt");
 
+// One line, under 200 characters, and the guard below is what keeps it that
+// way: it throws before any write, so an over-long edit can never be entered.
 if (LINE.length > 200) throw new Error(`line is ${LINE.length} chars, over the 200 limit`);
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(DEST, LINE, "utf8");
